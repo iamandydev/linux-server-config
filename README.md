@@ -242,7 +242,7 @@ source ~/.zshrc
 ```
 Al reiniciar Zsh te saldrá un asistente de configuración visual 🧙‍♂️.
 
-## [#git]()
+## git
 Una herramienta que puede ser de bastante utilidad en un servidor es git.
 ```
 sudo apt update
