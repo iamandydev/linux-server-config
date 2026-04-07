@@ -1,6 +1,8 @@
 # Linux Server Config
 
-Esta es mi configuración personal, rapida y sencilla para crear un servidor linux con interfaz grafica.
+*Creación de un servidor multiservicios, que sirva un servidor Samba, ofreciendo una unidad en red local accesible desde dispositivos Windows. Que corra una app (de desarrollo propio) en Electron JS, con funcionalidades para  la gestión del hogar u otras funcionalidades.*
+
+> NOTA: Esta es mi configuración personal, rapida y sencilla para crear un servidor linux con interfaz grafica.
 
 ---
 ## 1. OS
@@ -154,3 +156,100 @@ Reiniciamos el servicio.
 sudo systemctl restart smbd
 ```
 > NOTA: La contraseña que el explorador de archivos en Windows solicitará ahora para acceder a la carpeta en red es la contraseña de tu usuario de Linux Mint.
+
+---
+
+## Oh My Zsh
+
+Con el intención de tener una terminal algo mas vistosa y cómoda, o que brinde mayor información al trabajar en ella, una opción es instalar Oh My Zsh.
+
+Primero asegúrate de tener **Zsh** instalado:
+```
+sudo apt update sudo apt install zsh -y
+```
+Comprueba que se instaló correctamente:
+```
+zsh --version
+```
+Debe devolver algo como `zsh 5.x.x`.
+
+### Instalar Oh My Zsh
+
+> Nota: Si no tienes `curl`, instálalo antes:
+
+```
+sudo apt install curl -y
+```
+
+El siguiente comando descarga desde github el instalador de Oh My Zsh:
+
+```
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+````
+
+
+- **Activar Zsh como shell predeterminada (si no lo hizo automáticamente)**
+
+   ```
+   chsh -s $(which zsh)
+   ```
+
+   Luego cierra sesión o reinicia la terminal.
+
+
+- **Personalizar el tema**
+   El archivo de configuración de Oh My Zsh está en:
+
+   ```
+   ~/.zshrc
+   ```
+
+   Para editarlo:
+
+   ```
+   nano ~/.zshrc
+   ```
+
+   Busca la línea:
+
+   ```
+   ZSH_THEME="robbyrussell"
+   ```
+
+   Y cámbiala por otro tema (ejemplo: `"agnoster"`, `"ys"`, `"bira"`, `"af-magic"`, `"powerlevel10k"`, etc).
+
+   Guarda con `Ctrl+O`, `Enter`, `Ctrl+X`, y aplica los cambios:
+
+   ```
+   source ~/.zshrc
+   ```
+
+---
+
+## Instalar Powerlevel10k (windows)
+
+Es uno de los temas más modernos y personalizables:
+```
+git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/themes/powerlevel10k
+```
+Luego edita de nuevo `.zshrc` y cambia la línea del tema por:
+```
+ZSH_THEME="powerlevel10k/powerlevel10k"
+```
+Aplica:
+```
+source ~/.zshrc
+```
+Al reiniciar Zsh te saldrá un asistente de configuración visual 🧙‍♂️.
+
+## [#git]()
+Una herramienta que puede ser de bastante utilidad en un servidor es git.
+```
+sudo apt update
+sudo apt install git -y
+```
+Una vez termine la instalación, verifica que git funcione:
+```
+git --version
+```
+Si te muestra algo como git versión 2.x.x, ya estás listo.
